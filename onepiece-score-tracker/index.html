@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Grand Line TCG — Score Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Rubik:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">☠️</div>
+      <div>
+        <h1>Grand Line TCG</h1>
+        <p class="tag">Local League Score Tracker</p>
+      </div>
+    </div>
+    <nav class="top-nav">
+      <button id="btnViewStandings">Standings</button>
+      <button id="btnViewMatches">Matches</button>
+      <button id="btnSubmitScore">Submit Score</button>
+      <button id="btnAdmin" class="admin-only">Admin / Captain</button>
+      <span id="authArea">
+        <button id="btnLogin">Login</button>
+        <button id="btnLogout" class="hidden">Logout</button>
+      </span>
+    </nav>
+  </header>
+  <main id="app">
+    <section id="standingsSection" class="page-section">
+      <h2>Standings</h2>
+      <div id="standingsContainer" class="card-grid"></div>
+    </section>
+    <section id="matchesSection" class="page-section hidden">
+      <h2>Match History</h2>
+      <div id="matchesContainer"></div>
+    </section>
+    <section id="submitSection" class="page-section hidden">
+      <h2>Submit a Score</h2>
+      <div class="card">
+        <form id="submitForm">
+          <label>Player Name<input id="playerName" required maxlength="40" /></label>
+          <label>Player ID<input id="playerId" placeholder="e.g. ZX-007" maxlength="20" /></label>
+          <label>Your Team<select id="teamSelect" required></select></label>
+          <label>Opponent Team<select id="opponentSelect" required></select></label>
+          <div class="score-row">
+            <label>Your Score<input id="teamScore" type="number" min="0" value="0" required /></label>
+            <label>Opponent Score<input id="opponentScore" type="number" min="0" value="0" required /></label>
+          </div>
+          <label>Match Date<input id="matchDate" type="date" required /></label>
+          <label>Short Notes (optional)<input id="notes" maxlength="200" /></label>
+          <label>Verification Code (optional)<input id="verifyCode" maxlength="20" /></label>
+          <div class="form-row"><button type="submit">Submit Result</button><div id="submitMsg" class="muted"></div></div>
+        </form>
+      </div>
+    </section>
+    <section id="adminSection" class="page-section hidden">
+      <h2>Admin / Captain Panel</h2>
+      <div class="panel-grid">
+        <div class="card">
+          <h3>Add / Edit Teams</h3>
+          <form id="teamForm">
+            <label>Team Name<input id="teamName" required /></label>
+            <label>Captain Email<input id="teamCaptainEmail" type="email" /></label>
+            <label>Team Color<input id="teamColor" type="color" value="#ffdd57" /></label>
+            <div class="form-row">
+              <button id="btnAddTeam" type="button">Add Team</button>
+              <button id="btnClearTeams" type="button" class="danger">Clear All Teams</button>
+            </div>
+            <div id="teamMsg" class="muted small"></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Pending Submissions</h3>
+          <div id="pendingContainer"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><small>Built for local One Piece TCG league — made with ❤️</small></footer>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

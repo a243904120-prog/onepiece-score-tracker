@@ -1,0 +1,15 @@
+:root{--bg:#0b1221;--card:#07102a;--accent:#ffcc33;--muted:#9aa6b2;--maxw:1100px}
+*{box-sizing:border-box}body{margin:0;font-family:Rubik,system-ui;background:linear-gradient(180deg,var(--bg),#071629 60%);color:#e8f0f9;min-height:100vh}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:2px solid rgba(255,255,255,0.03);position:sticky;top:0;background:linear-gradient(180deg,rgba(3,10,18,0.6),rgba(3,10,18,0.3))}
+.brand{display:flex;gap:12px;align-items:center}.logo{font-size:36px;color:var(--accent)}
+.site-header h1{margin:0;font-family:Luckiest Guy;font-size:20px}.tag{margin:0;font-size:12px;color:var(--muted)}
+.top-nav button{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent);padding:8px 12px;margin-left:8px;border-radius:8px;cursor:pointer;font-weight:600}
+#app{max-width:var(--maxw);margin:26px auto;padding:0 16px 80px 16px}
+.page-section{margin-bottom:28px}.hidden{display:none}
+.card{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);margin-bottom:12px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.team-card{padding:14px;border-radius:10px}.muted{color:var(--muted)}.small{font-size:13px}
+input,select,button{font-family:inherit;font-size:15px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:inherit}
+label{display:block;margin-top:8px;font-size:14px}.score-row{display:flex;gap:12px}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.danger{border:1px solid rgba(255,0,0,0.2);color:#ff7b7b}
+.site-footer{position:fixed;left:0;right:0;bottom:0;padding:8px 16px;text-align:center;color:var(--muted)}
